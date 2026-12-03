@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MajesticPicks Reviews | Luxury Goods Reviews & Refined Buying Guides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --emerald: #0B2B23;
+            --emerald-mid: #114039;
+            --emerald-light: #17564A;
+            --gold: #C9A227;
+            --gold-soft: #EBD49A;
+            --gold-pale: rgba(201,162,39,0.35);
+            --cream: #F5EEDD;
+            --ivory: #FCF8EF;
+            --text: #BACAC2;
+            --muted: #9DB0A6;
+            --line: rgba(201,162,39,0.28);
+            --transition: all 0.35s ease;
+        }
+        body {
+            font-family: 'Mulish', sans-serif;
+            background-color: var(--emerald);
+            color: var(--text);
+            line-height: 1.75;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(201,162,39,0.05) 0, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(201,162,39,0.05) 0, transparent 45%);
+        }
+        h1,h2,h3,h4 {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+        }
+        ::selection { background: var(--gold); color: var(--emerald); }
+        .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+        /* nav */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            background: rgba(11,43,35,0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+        }
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+        }
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--cream);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .logo span { color: var(--gold); }
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 32px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--gold-soft); }
+
+        /* hero */
+        .hero {
+            text-align: center;
+            padding: 130px 0 110px;
+        }
+        .hero-kicker {
+            display: inline-block;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 28px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--gold-pale);
+        }
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.2;
+            max-width: 860px;
+            margin: 0 auto 26px;
+            color: var(--cream);
+        }
+        .hero h1 em {
+            font-style: normal;
+            color: var(--gold-soft);
+        }
+        .hero p {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 620px;
+            margin: 0 auto 42px;
+        }
+        .btn-group { display: flex; gap: 20px; justify-content: center; }
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+        .btn-gold {
+            background: var(--gold);
+            color: var(--emerald);
+            border: 1px solid var(--gold);
+        }
+        .btn-gold:hover {
+            background: var(--gold-soft);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(201,162,39,0.28);
+        }
+        .btn-outline {
+            border: 1px solid var(--gold-pale);
+            color: var(--gold-soft);
+            background: transparent;
+        }
+        .btn-outline:hover {
+            border-color: var(--gold);
+            background: rgba(201,162,39,0.08);
+            transform: translateY(-3px);
+        }
+
+        /* section ornament */
+        section { padding: 96px 0; }
+        .section-head {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        .section-head::before,
+        .section-head::after {
+            content: '';
+            display: block;
+            width: 90px;
+            height: 1px;
+            margin: 18px auto;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        .section-head .diamond { color: var(--gold); font-size: 14px; }
+        .section-head h2 { font-size: 36px; margin-bottom: 12px; color: var(--cream); }
+        .section-head p { color: var(--muted); max-width: 640px; margin: 0 auto; }
+
+        /* about */
+        .about-text {
+            max-width: 820px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 17px;
+            color: var(--muted);
+        }
+        .about-text p { margin-bottom: 20px; }
+
+        /* categories */
+        .cats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+        .cat-card {
+            background: var(--emerald-mid);
+            border: 1px solid var(--line);
+            padding: 46px 28px;
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+        }
+        .cat-card::before,
+        .cat-card::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            border-color: var(--gold-soft);
+            border-style: solid;
+            transition: var(--transition);
+        }
+        .cat-card::before { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
+        .cat-card::after { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+        .cat-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            background: var(--emerald-light);
+        }
+        .cat-card:hover::before,
+        .cat-card:hover::after { width: 34px; height: 34px; }
+        .cat-card .glyph { font-size: 32px; margin-bottom: 14px; }
+        .cat-card h3 {
+            color: var(--gold-soft);
+            margin-bottom: 12px;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+        }
+        .cat-card p { color: var(--muted); font-size: 14px; }
+
+        /* posts */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+        .post-card {
+            background: var(--emerald-mid);
+            border: 1px solid var(--line);
+            padding: 40px 34px;
+            position: relative;
+            transition: var(--transition);
+        }
+        .post-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.28);
+        }
+        .post-card .num {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .post-title { font-size: 24px; margin-bottom: 16px; }
+        .post-title a { color: var(--cream); text-decoration: none; }
+        .post-title a:hover { color: var(--gold-soft); }
+        .post-desc {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+        .post-date { color: var(--gold); font-size: 13px; letter-spacing: 1px; }
+        .read-more {
+            display: inline-block;
+            margin-top: 14px;
+            color: var(--gold-soft);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+        .read-more:hover { color: var(--gold); padding-left: 6px; }
+
+        /* trust */
+        .trust-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            text-align: center;
+        }
+        .trust-item h4 {
+            font-size: 30px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        .trust-item p { color: var(--muted); font-size: 14px; }
+
+        /* subscribe */
+        .subscribe-box {
+            background: var(--emerald-mid);
+            border: 1px double var(--gold);
+            padding: 62px 44px;
+            text-align: center;
+            position: relative;
+        }
+        .subscribe-box h3 {
+            font-size: 32px;
+            margin-bottom: 14px;
+            color: var(--cream);
+        }
+        .subscribe-box p { color: var(--muted); margin-bottom: 32px; }
+        .sub-form {
+            display: flex;
+            max-width: 520px;
+            margin: 0 auto;
+            border: 1px solid var(--gold-pale);
+        }
+        .sub-form input {
+            flex: 1;
+            padding: 17px 22px;
+            background: rgba(11,43,35,0.7);
+            border: none;
+            color: var(--cream);
+            outline: none;
+            font-size: 15px;
+        }
+        .sub-form button {
+            padding: 0 34px;
+            background: var(--gold);
+            border: none;
+            color: var(--emerald);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .sub-form button:hover { background: var(--gold-soft); }
+
+        /* footer */
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 64px 0 32px;
+            background: rgba(6,26,21,0.5);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        .footer-col h4 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 15px;
+            letter-spacing: 1px;
+        }
+        .footer-col p { color: var(--muted); font-size: 14px; }
+        .footer-col a {
+            display: block;
+            color: var(--muted);
+            text-decoration: none;
+            margin-bottom: 10px;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        .footer-col a:hover { color: var(--gold-soft); }
+        .copyright {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+        }
+
+        @media(max-width: 992px) {
+            .cats-grid, .trust-row { grid-template-columns: repeat(2,1fr); }
+            .footer-grid { grid-template-columns: repeat(2,1fr); }
+            .hero h1 { font-size: 40px; }
+        }
+        @media(max-width: 640px) {
+            .cats-grid, .trust-row, .posts-grid, .footer-grid { grid-template-columns: 1fr; }
+            .btn-group { flex-direction: column; }
+            .nav-links { display: none; }
+            .sub-form { flex-direction: column; }
+            .sub-form button { padding: 16px 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container nav-wrap">
+            <a href="#" class="logo">Majestic<span>Picks</span></a>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#guides">Buying Guides</a>
+                <a href="#about">About Us</a>
+                <a href="#privacy">Privacy Policy</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <span class="hero-kicker">Guide to Enduring Quality</span>
+            <h1>Where <em>Timeless Craft</em> Meets Honest Judgment</h1>
+            <p>Considered reviews of leather goods, fine linens, tableware and writing instruments — pieces built to be kept for generations.</p>
+            <div class="btn-group">
+                <a href="#guides" class="btn btn-gold">Browse Collections</a>
+                <a href="#picks" class="btn btn-outline">Our Noble Picks</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <div class="section-head">
+                <div class="diamond">◆</div>
+                <h2>Our Editorial Creed</h2>
+                <div class="diamond">◆</div>
+            </div>
+            <div class="about-text">
+                <p>Founded by admirers of classic craftsmanship, we appraise heritage goods the way a curator would — examining materials, build, provenance and the honest price-to-value relation.</p>
+                <p>We decline paid placement and gifts that compromise objectivity. Every recommendation rests on close inspection and long-term use, so you can invest with confidence.</p>
+                <p>Some links on our site are affiliate links — we earn a small commission at no extra cost to you when you purchase through our links.</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="background:rgba(17,64,57,0.35);">
+        <div class="container">
+            <div class="section-head">
+                <div class="diamond">◆</div>
+                <h2>Explore the Collections</h2>
+                <div class="diamond">◆</div>
+            </div>
+            <div class="cats-grid">
+                <div class="cat-card">
+                    <div class="glyph">👜</div>
+                    <h3>Leather & Bags</h3>
+                    <p>Full-grain goods built for decades</p>
+                </div>
+                <div class="cat-card">
+                    <div class="glyph">🛏</div>
+                    <h3>Fine Bed Linens</h3>
+                    <p>Egyptian cotton, sateen & percale</p>
+                </div>
+                <div class="cat-card">
+                    <div class="glyph">🥂</div>
+                    <h3>Glass & Tableware</h3>
+                    <p>Crystal glasses and elegant settings</p>
+                </div>
+                <div class="cat-card">
+                    <div class="glyph">🖋</div>
+                    <h3>Writing Instruments</h3>
+                    <p>Fountain pens & desk companions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="guides">
+        <div class="container">
+            <div class="section-head">
+                <div class="diamond">◆</div>
+                <h2>Recent Assessments</h2>
+                <div class="diamond">◆</div>
+            </div>
+            <div class="posts-grid">
+                <div class="post-card">
+                    <div class="num">N° 01 — LEATHER GOODS</div>
+                    <h3 class="post-title">
+                        <a href="articles/leather-messenger-bag.html">Full-Grain Leather Messenger Bag Review — For the Modern Professional</a>
+                    </h3>
+                    <p class="post-desc">We carried and conditioned three heritage-style messenger bags for two months, judging leather, stitching and everyday ergonomics.</p>
+                    <div class="post-date">September 12, 2026</div>
+                    <a href="articles/leather-messenger-bag.html" class="read-more">Read Review</a>
+                </div>
+                <div class="post-card">
+                    <div class="num">N° 02 — FINE LINENS</div>
+                    <h3 class="post-title">
+                        <a href="articles/egyptian-cotton-sheets.html">Egyptian Cotton Bed Sheets Reviewed — Sateen vs Percale & Real Quality</a>
+                    </h3>
+                    <p class="post-desc">Thread-count myths debunked. We washed, slept on and graded six sheet sets to find the honest luxury quiet luxury deserves.</p>
+                    <div class="post-date">September 3, 2026</div>
+                    <a href="articles/egyptian-cotton-sheets.html" class="read-more">Read Review</a>
+                </div>
+                <div class="post-card">
+                    <div class="num">N° 03 — TABLE & GLASS</div>
+                    <h3 class="post-title">
+                        <a href="articles/crystal-whiskey-glasses.html">Crystal Whiskey Glasses Compared — 6 Sets for Elegant Evenings</a>
+                    </h3>
+                    <p class="post-desc">Lead-free crystal, stem weight and sonic clarity examined across six styles, from rock glasses to full snifters.</p>
+                    <div class="post-date">August 25, 2026</div>
+                    <a href="articles/crystal-whiskey-glasses.html" class="read-more">Read Review</a>
+                </div>
+                <div class="post-card">
+                    <div class="num">N° 04 — WRITING</div>
+                    <h3 class="post-title">
+                        <a href="articles/fountain-pen.html">Luxury Fountain Pens Under $200 — Gold Nibs & Effortless Writing</a>
+                    </h3>
+                    <p class="post-desc">We filled, flexed and lived with seven pens. True gold nibs, ink flow and balance separated the keepers from the gimmicks.</p>
+                    <div class="post-date">August 14, 2026</div>
+                    <a href="articles/fountain-pen.html" class="read-more">Read Review</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background:rgba(17,64,57,0.35);">
+        <div class="container">
+            <div class="trust-row">
+                <div class="trust-item">
+                    <h4>10+ Years</h4>
+                    <p>Curating Quality Goods</p>
+                </div>
+                <div class="trust-item">
+                    <h4>150+</h4>
+                    <p>Heritage Products Inspected</p>
+                </div>
+                <div class="trust-item">
+                    <h4>100%</h4>
+                    <p>Gift-Free Honest Reviews</p>
+                </div>
+                <div class="trust-item">
+                    <h4>8K+</h4>
+                    <p>Discerning Subscribers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="picks">
+        <div class="container">
+            <div class="subscribe-box">
+                <h3>Receive the Curator's Letter</h3>
+                <p>Timely notes on quality goods, private sales and considered buying advice</p>
+                <form class="sub-form">
+                    <input type="email" placeholder="Enter your email address">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer id="privacy">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>MajesticPicks Reviews</h4>
+                    <p>A considered review journal for leather, linens, tableware and writing instruments. Craft-first judgment, for those who keep what they buy.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <a href="#">Leather & Bags</a>
+                    <a href="#">Fine Bed Linens</a>
+                    <a href="#">Glass & Tableware</a>
+                    <a href="#">Writing Instruments</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <a href="#">Home</a>
+                    <a href="#guides">All Buying Guides</a>
+                    <a href="#about">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Affiliate Disclosure</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2026 MajesticPicks Reviews. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
